@@ -3,35 +3,62 @@ package com.zayed.mbstu.tolet
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.zayed.mbstu.tolet.ui.screens.LoginScreen
+import com.zayed.mbstu.tolet.ui.screens.SignUpScreen
 import com.zayed.mbstu.tolet.ui.theme.ToletTheme
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.seconds
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         setContent {
             ToletTheme {
 
-                var showSplash by remember { mutableStateOf(true) }
+                var currentScreen by remember { mutableStateOf("splash") }
 
-                if (showSplash) {
-                    SplashScreen(
-                        onAnimationFinished = {
-                            showSplash = false
-                        }
-                    )
-                } else {
-                    HomeScreen()
+                when (currentScreen) {
+                    "splash" -> {
+                        SplashScreen(
+                            onAnimationFinished = {
+                                currentScreen = "welcome"
+                            }
+                        )
+                    }
+                    "welcome" -> {
+                        WelcomeScreen(
+                            onLoginClick = { currentScreen = "login" },
+                            onSignUpClick = { currentScreen = "signup" }
+                        )
+                    }
+                    "login" -> {
+                        LoginScreen(onSignUpClick = { currentScreen = "signup" })
+                    }
+                    "signup" -> {
+                        SignUpScreen(onLoginClick = { currentScreen = "login" })
+                    }
                 }
+
             }
         }
     }
@@ -39,31 +66,170 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun SplashScreen(onAnimationFinished: () -> Unit) {
-    LaunchedEffect(key1 = true) {
-        delay(2.seconds) // 2 second delay
+
+    LaunchedEffect(Unit) {
+        delay(3.seconds)
         onAnimationFinished()
     }
 
     Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
+        modifier = Modifier.fillMaxSize()
     ) {
-        Text(
-            text = "Tolet App",
-            style = MaterialTheme.typography.headlineLarge
+        Image(
+            painter = painterResource(id = R.drawable.house),
+            contentDescription = "Splash Background",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.FillBounds
         )
     }
 }
 
 @Composable
-fun HomeScreen() {
+fun WelcomeScreen(
+    onLoginClick: () -> Unit,
+    onSignUpClick: () -> Unit
+) {
+
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            text = "Welcome to Tolet Home!",
-            style = MaterialTheme.typography.headlineMedium
+
+        // Background Image
+        Image(
+            painter = painterResource(id = R.drawable.house),
+            contentDescription = null,
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    scaleX = 1.0f
+                    scaleY = 1.0f
+                },
+            contentScale = ContentScale.Crop
         )
+
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+
+            // App Logo
+            Spacer(modifier = Modifier.size(120.dp))
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            // Welcome Text
+            Text(
+                text = "Welcome to ToLet App",
+                style = TextStyle(
+                    brush = Brush.horizontalGradient(
+                        colors = listOf(
+                            Color(0xFFFF9800),
+                            Color(0xFFFFC107),
+                            Color(0xFFFF5722)
+                        )
+                    ),
+                    fontSize = 34.sp,
+                    fontWeight = FontWeight.ExtraBold
+                )
+            )
+
+            Spacer(modifier = Modifier.height(40.dp))
+
+            // Authentication Choice Section
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 30.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                // Log In Button
+                Button(
+                    onClick = onLoginClick,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(56.dp)
+                        .shadow(8.dp, RoundedCornerShape(18.dp)),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFF800000), // Maroon
+                        contentColor = Color.White
+                    )
+                ) {
+                    Text(
+                        text = "Log In",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text(
+                    text = "Already have an account?\nLog in to continue.",
+                    color = Color.White.copy(alpha = 0.85f),
+                    fontSize = 14.sp,
+                    textAlign = TextAlign.Center
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // OR Divider
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    HorizontalDivider(
+                        modifier = Modifier.weight(1f),
+                        thickness = 1.dp,
+                        color = Color.White.copy(alpha = 0.6f)
+                    )
+                    Text(
+                        text = "OR",
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp
+                    )
+                    HorizontalDivider(
+                        modifier = Modifier.weight(1f),
+                        thickness = 1.dp,
+                        color = Color.White.copy(alpha = 0.6f)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Sign Up Button
+                Button(
+                    onClick = onSignUpClick,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(56.dp)
+                        .shadow(8.dp, RoundedCornerShape(18.dp)),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFF0B1F3A), // Navy Blue
+                        contentColor = Color.White
+                    )
+                ) {
+                    Text(
+                        text = "Sign Up",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text(
+                    text = "Don't have an account?\nCreate a new account.",
+                    color = Color.White.copy(alpha = 0.85f),
+                    fontSize = 14.sp,
+                    textAlign = TextAlign.Center
+                )
+            }
+
+        }
     }
 }

@@ -1,6 +1,7 @@
 package com.zayed.mbstu.tolet.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.Image
@@ -463,11 +464,21 @@ fun RoomCard(
                 }
                 Spacer(modifier = Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.LocationOn, contentDescription = null, size(14.dp), tint = Color.Gray)
+                    Icon(
+                        Icons.Default.LocationOn,
+                        contentDescription = null,
+                        modifier = Modifier.size(14.dp),
+                        tint = Color.Gray
+                    )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(location, style = MaterialTheme.typography.bodySmall, color = Color.Gray)
                     Spacer(modifier = Modifier.width(12.dp))
-                    Icon(Icons.Default.Navigation, contentDescription = null, size(14.dp), tint = Color.Gray)
+                    Icon(
+                        Icons.Default.Navigation,
+                        contentDescription = null,
+                        modifier = Modifier.size(14.dp),
+                        tint = Color.Gray
+                    )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(distance, style = MaterialTheme.typography.bodySmall, color = Color.Gray)
                 }
@@ -478,7 +489,12 @@ fun RoomCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Star, contentDescription = null, size(16.dp), tint = Color(0xFFFFC107))
+                        Icon(
+                            Icons.Default.Star,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp),
+                            tint = Color(0xFFFFC107)
+                        )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(rating, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                     }
@@ -564,5 +580,3 @@ fun ToLetBottomNavigation(selectedTab: Int, onTabSelected: (Int) -> Unit) {
         )
     }
 }
-
-fun Modifier.size(size: androidx.compose.ui.unit.Dp): Modifier = this.size(size)
