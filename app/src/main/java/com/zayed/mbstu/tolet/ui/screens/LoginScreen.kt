@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.sp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LoginScreen(onSignUpClick: () -> Unit) {
+fun LoginScreen(onSignUpClick: () -> Unit, onLoginSuccess: () -> Unit) {
     var email by remember { mutableStateOf(value = "") }
     var password by remember { mutableStateOf(value = "") }
     var passwordVisible by remember { mutableStateOf(value = false) }
@@ -105,7 +105,7 @@ fun LoginScreen(onSignUpClick: () -> Unit) {
 
             item {
                 Button(
-                    onClick = { /* TODO: Login Logic */ },
+                    onClick = onLoginSuccess,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp),

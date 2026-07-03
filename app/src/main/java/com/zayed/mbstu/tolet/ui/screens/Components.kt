@@ -50,9 +50,14 @@ fun ToletTextField(
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = Color(0xFF0B1F3A),
             unfocusedBorderColor = Color.LightGray,
+
             focusedLabelColor = Color(0xFF0B1F3A),
+            unfocusedLabelColor = Color.Gray,
+
+            focusedTextColor = Color.Black,
+            unfocusedTextColor = Color.Black,
+
             cursorColor = Color(0xFF0B1F3A)
-        ),
-        singleLine = true
+        )
     )
 }

@@ -21,8 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.zayed.mbstu.tolet.ui.screens.LoginScreen
-import com.zayed.mbstu.tolet.ui.screens.SignUpScreen
+import com.zayed.mbstu.tolet.ui.screens.*
 import com.zayed.mbstu.tolet.ui.theme.ToletTheme
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.seconds
@@ -36,6 +35,7 @@ class MainActivity : ComponentActivity() {
             ToletTheme {
 
                 var currentScreen by remember { mutableStateOf("splash") }
+                var selectedRoom by remember { mutableStateOf<Room?>(null) }
 
                 when (currentScreen) {
                     "splash" -> {
@@ -52,10 +52,33 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     "login" -> {
-                        LoginScreen(onSignUpClick = { currentScreen = "signup" })
+                        LoginScreen(
+                            onSignUpClick = { currentScreen = "signup" },
+                            onLoginSuccess = { currentScreen = "home" }
+                        )
                     }
                     "signup" -> {
-                        SignUpScreen(onLoginClick = { currentScreen = "login" })
+                        SignUpScreen(
+                            onLoginClick = { currentScreen = "login" },
+                            onSignUpSuccess = { currentScreen = "home" }
+                        )
+                    }
+                    "home" -> {
+                        MainAppScreen(
+                            onViewDetails = { room ->
+                                selectedRoom = room
+                                currentScreen = "room_details"
+                            },
+                            onLogout = { currentScreen = "welcome" }
+                        )
+                    }
+                    "room_details" -> {
+                        selectedRoom?.let { room ->
+                            RoomDetailsScreen(
+                                room = room,
+                                onBack = { currentScreen = "home" }
+                            )
+                        }
                     }
                 }
 
@@ -68,7 +91,7 @@ class MainActivity : ComponentActivity() {
 fun SplashScreen(onAnimationFinished: () -> Unit) {
 
     LaunchedEffect(Unit) {
-        delay(3.seconds)
+        delay(1.seconds)
         onAnimationFinished()
     }
 
